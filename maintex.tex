@@ -1,0 +1,116 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper, landscape, margin=1.5cm]{geometry}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{multicol}
+
+\definecolor{primary}{HTML}{1E3A5F}
+\definecolor{accent}{HTML}{2B6CB0}
+\definecolor{muted}{HTML}{4A5568}
+
+\setlist[itemize]{nosep, leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=accent,
+    urlcolor=accent,
+    pdftitle={Software Engineering Cheatsheet Template}
+}
+
+\begin{document}
+
+% % Quick Lookup Table for Fast Indexing
+% \section*{\textcolor{primary}{Quick Lookup Index}}
+% \label{sec:index}
+% {\small
+% \begin{tabularx}{\textwidth}{@{} l X l r @{}}
+% \toprule
+% \textbf{Ref ID} & \textbf{Topic / Concept} & \textbf{Category} & \textbf{Section / Page} \\
+% \midrule
+% \texttt{SE-01} & [Algorithm Time \& Space Complexity] & Algorithms & \ref{sec:algorithms} / \pageref{sec:algorithms} \\
+% \texttt{SE-02} & [Common Data Structures Operations] & Data Structures & \ref{sec:algorithms} / \pageref{sec:algorithms} \\
+% \texttt{SE-03} & [SOLID \& Core Design Principles] & Architecture & \ref{sec:design} / \pageref{sec:design} \\
+% \texttt{SE-04} & [Gang of Four Design Patterns] & Architecture & \ref{sec:design} / \pageref{sec:design} \\
+% \texttt{SE-05} & [REST / HTTP Status Codes \& Methods] & Networking / API & \ref{sec:systems} / \pageref{sec:systems} \\
+% \texttt{SE-06} & [SQL Joins, Indexing \& Normalization] & Databases & \ref{sec:systems} / \pageref{sec:systems} \\
+% \texttt{SE-07} & [Git Branching, Rebasing \& Recovery] & Tooling & \ref{sec:tooling} / \pageref{sec:tooling} \\
+% \texttt{SE-08} & [CI/CD, Docker \& Testing Commands] & DevOps / QA & \ref{sec:tooling} / \pageref{sec:tooling} \\
+% \bottomrule
+% \end{tabularx}
+% }
+% \newpage
+\vspace{6pt}
+
+\setlength{\columnseprule}{1pt}
+\begin{multicols*}{3}
+
+% Section 1: Algorithms & Data Structures
+\section{\textcolor{primary}{Algorithms \& Data Structures}}
+\label{sec:algorithms}
+
+\textbf{Complexity Quick Reference (SE-01, SE-02)}
+{\small
+\begin{tabularx}{\columnwidth}{@{} l X @{}}
+\toprule
+\textbf{Structure / Algo} & \textbf{Complexity / Key Note} \\
+\midrule
+Array & Access $O(1)$; search and insert/delete $O(n)$. [Contiguous; cache-friendly] \\
+Hash Table & Search and insert/delete $O(1)$ avg. [Worst case $O(n)$ on collisions] \\
+Binary Search Tree & Search, insert/delete $O(\log n)$ when balanced. [AVL, Red-Black] \\
+Merge / Quick Sort & $O(n \log n)$ avg. [Merge sort is stable] \\
+\bottomrule
+\end{tabularx}
+}
+
+% Section 2: Design Principles & Patterns
+\section{\textcolor{primary}{Architecture \& Design Patterns}}
+\label{sec:design}
+
+\begin{itemize}
+    \item \textbf{SOLID (SE-03):} [S: Single Responsibility] $\cdot$ [O: Open/Closed] $\cdot$ [L: Liskov Substitution] $\cdot$ [I: Interface Segregation] $\cdot$ [D: Dependency Inversion].
+    \item \textbf{Creational (SE-04):} [Singleton, Factory Method, Builder — decouple object creation].
+    \item \textbf{Structural (SE-04):} [Adapter, Decorator, Facade — compose classes and interfaces].
+    \item \textbf{Behavioral (SE-04):} [Observer, Strategy, Command — manage object interaction and state].
+\end{itemize}
+
+% Section 3: Systems, APIs & Databases
+\section{\textcolor{primary}{Systems, APIs \& Databases}}
+\label{sec:systems}
+
+{\small
+\begin{tabularx}{\columnwidth}{@{} l X @{}}
+\toprule
+\textbf{Code / Term} & \textbf{Meaning} \\
+\midrule
+\texttt{200 / 201} & [OK / Created] (SE-05) \\
+\texttt{400 / 401} & [Bad Request / Unauthorized] (SE-05) \\
+\texttt{403 / 404} & [Forbidden / Not Found] (SE-05) \\
+\texttt{500 / 503} & [Server Error / Unavailable] (SE-05) \\
+\texttt{INNER JOIN} & [Matching rows in both tables] (SE-06) \\
+\texttt{LEFT JOIN} & [All left rows + matched right] (SE-06) \\
+\texttt{B-Tree Index} & [Fast range \& equality lookups] (SE-06) \\
+\texttt{ACID} & [Atomicity, Consistency, Isolation, Durability] (SE-06) \\
+\bottomrule
+\end{tabularx}
+}
+
+% Section 4: Tooling & Operations
+\section{\textcolor{primary}{Tooling, Git \& DevOps}}
+\label{sec:tooling}
+
+\begin{itemize}
+    \item \textbf{Git (SE-07):} \texttt{git status} $\cdot$ \texttt{git rebase -i HEAD\textasciitilde N} $\cdot$ \texttt{git cherry-pick <hash>} $\cdot$ \texttt{git reflog}
+    \item \textbf{Docker / CLI (SE-08):} \texttt{docker build -t [name] .} $\cdot$ \texttt{docker run -p [host]:[container] [name]}
+    \item \textbf{Testing (SE-08):} [Unit $\rightarrow$ Integration $\rightarrow$ E2E; keep unit tests fast, isolated, and deterministic].
+\end{itemize}
+
+\end{multicols*}
+\end{document}

@@ -1,0 +1,8 @@
+dist/maintex.synctex.gz
+build/*
+*.aux
+*.fdb_latexmk
+*.log
+*.out
+*.xdv
+*.gz
